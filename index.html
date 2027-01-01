@@ -1,55 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beginner-friendly interactive guide to Git and GitHub.">
+  <title>Git & GitHub — Beginner's Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-    <h1>Aniket Abhang Patil</h1>
-    <h2>DR.D.Y.PATIL COLLEGE OF ENGINEERING AND INNOVATION<h2>
-            <h3>Software Engineer</h3>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">G</span><span>Git<span class="muted">&</span>GitHub</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#basics">Basics</a><a href="#workflow">Workflow</a><a href="#branches">Branches</a><a href="#commands">Commands</a>
+    </nav>
+    <a class="github-link" href="https://github.com" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
 
-            <h2>Explore Our Services</h2>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> THE BEGINNER'S FIELD GUIDE</p>
+        <h1>Build. Track.<br><span>Collaborate.</span></h1>
+        <p class="hero-text">A practical, no-confusion guide to Git and GitHub. Learn the commands, understand the workflow, and manage your projects with confidence.</p>
+        <div class="hero-actions"><a class="btn primary" href="#basics">Start learning <span>↓</span></a><a class="btn secondary" href="#commands">Explore commands</a></div>
+        <div class="hero-meta"><span>01 / Learn the basics</span><span>02 / Practice the workflow</span><span>03 / Publish your code</span></div>
+      </div>
+      <div class="terminal-card" aria-label="Example Git terminal">
+        <div class="terminal-head"><div class="window-dots"><i></i><i></i><i></i></div><span>bash — project</span><span>•••</span></div>
+        <div class="terminal-body">
+          <p><b>$</b> git init</p><p class="success">Initialized empty Git repository</p>
+          <p><b>$</b> git add .</p><p><b>$</b> git commit -m <em>"first commit"</em></p>
+          <p class="success">[main 8a21c4f] first commit</p>
+          <p><b>$</b> git remote add origin <em>"REPO-LINK"</em></p>
+          <p><b>$</b> git push -u origin main</p>
+          <p class="success">Branch 'main' set up to track 'origin/main'.</p>
+          <p class="cursor-line"><b>$</b> <span class="cursor"></span></p>
+        </div>
+        <div class="terminal-foot"><span>●</span> All systems ready <span>UTF-8</span></div>
+      </div>
+    </section>
 
-            <button type="button">Home</button>
+    <section class="section intro" id="basics">
+      <div class="section-heading"><p class="eyebrow">01 — UNDERSTAND THE TOOLS</p><h2>First, know the difference.</h2><p>Git and GitHub work together, but they are not the same thing.</p></div>
+      <div class="two-cards">
+        <article class="info-card"><div class="icon git-icon">◆</div><h3>Git</h3><p>A version control system installed on your computer. It tracks changes in your files and lets you return to earlier versions.</p><span class="tag">LOCAL TOOL</span></article>
+        <article class="info-card"><div class="icon github-icon">◉</div><h3>GitHub</h3><p>A cloud-based platform for hosting Git repositories. It helps you back up code, collaborate, and share projects.</p><span class="tag">ONLINE PLATFORM</span></article>
+      </div>
+      <div class="tip"><strong>Remember:</strong> Git tracks your project history. GitHub hosts your repository online.</div>
+    </section>
 
-            <button type="button">About Us</button>
+    <section class="section" id="workflow">
+      <div class="section-heading"><p class="eyebrow">02 — THE DAILY WORKFLOW</p><h2>From code to GitHub.</h2><p>Most everyday Git work follows this simple cycle.</p></div>
+      <div class="workflow">
+        <article><span class="step-no">01</span><div><h3>Modify</h3><p>Create or edit files in your project.</p><code>index.html</code></div></article>
+        <div class="flow-arrow">→</div>
+        <article><span class="step-no">02</span><div><h3>Stage</h3><p>Select the changes you want to save.</p><code>git add .</code></div></article>
+        <div class="flow-arrow">→</div>
+        <article><span class="step-no">03</span><div><h3>Commit</h3><p>Save a snapshot with a message.</p><code>git commit -m "Update page"</code></div></article>
+        <div class="flow-arrow">→</div>
+        <article><span class="step-no">04</span><div><h3>Push</h3><p>Upload commits to GitHub.</p><code>git push</code></div></article>
+      </div>
+    </section>
 
-            <button type="button">Our Services</button>
+    <section class="section split-section">
+      <div class="section-heading"><p class="eyebrow">03 — START A PROJECT</p><h2>Connect a local project to GitHub.</h2><p>Run these commands from inside your project folder. Replace the URL with your own repository URL.</p></div>
+      <div class="code-panel">
+        <div class="code-title"><span>FIRST-TIME SETUP</span><button class="copy-btn" data-copy="git init&#10;git add .&#10;git commit -m &quot;Initial commit&quot;&#10;git branch -M main&#10;git remote add origin https://github.com/USERNAME/REPOSITORY.git&#10;git push -u origin main">Copy all</button></div>
+        <pre><code><span class="comment"># Initialize Git</span>
+git init
 
-            <button type="button">Contact Us</button>
+<span class="comment"># Stage and commit your files</span>
+git add .
+git commit -m "Initial commit"
 
-            <button type="button">Learn More</button>
+<span class="comment"># Name the branch and connect GitHub</span>
+git branch -M main
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
 
+<span class="comment"># Push and set upstream</span>
+git push -u origin main</code></pre>
+      </div>
+    </section>
 
-            <h2>Enquiry Form</h2>
+    <section class="section" id="branches">
+      <div class="section-heading"><p class="eyebrow">04 — WORK SAFELY</p><h2>Branches keep work organized.</h2><p>A branch is an independent line of development. Use one to work on a feature without changing the main branch straight away.</p></div>
+      <div class="branch-layout">
+        <div class="branch-visual">
+          <div class="branch-label main-label">main</div><div class="branch-line main-line"></div>
+          <div class="branch-line feature-line"></div><div class="branch-dot dot-a"></div><div class="branch-dot dot-b"></div><div class="branch-dot dot-c"></div><div class="branch-dot dot-d"></div>
+          <div class="branch-label feature-label">feature</div><div class="branch-merge">↘ merge</div>
+        </div>
+        <div class="branch-commands">
+          <div><code>git branch</code><p>List local branches.</p></div>
+          <div><code>git switch -c feature</code><p>Create and switch to a new branch.</p></div>
+          <div><code>git switch main</code><p>Switch back to main.</p></div>
+          <div><code>git merge feature</code><p>Merge feature into the branch you are currently on.</p></div>
+          <div><code>git branch -d feature</code><p>Delete a merged local branch.</p></div>
+          <div><code>git push origin --delete feature</code><p>Delete the remote branch on GitHub.</p></div>
+        </div>
+      </div>
+      <div class="tip warning"><strong>Important:</strong> To merge a feature into main, first run <code>git switch main</code>, then <code>git merge feature</code>.</div>
+    </section>
 
-            <form>
-                <label>Full Name:</label>
-                <input type="text" placeholder="Enter your name" required>
+    <section class="section" id="commands">
+      <div class="section-heading"><p class="eyebrow">05 — QUICK REFERENCE</p><h2>Your command toolkit.</h2><p>Search or filter the commands you need. Use the copy button to copy a command.</p></div>
+      <div class="command-tools"><input id="commandSearch" type="search" placeholder="Search commands, e.g. commit..." aria-label="Search Git commands"><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="setup">Setup</button><button class="filter" data-filter="daily">Daily</button><button class="filter" data-filter="branch">Branches</button><button class="filter" data-filter="remote">Remote</button></div></div>
+      <div class="command-grid" id="commandGrid">
+        <article class="command-card" data-category="setup"><span>SETUP</span><code>git init</code><p>Initialize a Git repository.</p><button class="copy-btn" data-copy="git init">Copy command</button></article>
+        <article class="command-card" data-category="setup"><span>SETUP</span><code>git clone URL</code><p>Copy a remote repository to your computer.</p><button class="copy-btn" data-copy="git clone URL">Copy command</button></article>
+        <article class="command-card" data-category="daily"><span>DAILY</span><code>git status</code><p>See changed, staged, and untracked files.</p><button class="copy-btn" data-copy="git status">Copy command</button></article>
+        <article class="command-card" data-category="daily"><span>DAILY</span><code>git add .</code><p>Stage changes in the current directory and below.</p><button class="copy-btn" data-copy="git add .">Copy command</button></article>
+        <article class="command-card" data-category="daily"><span>DAILY</span><code>git add file</code><p>Stage one specific file.</p><button class="copy-btn" data-copy="git add file">Copy command</button></article>
+        <article class="command-card" data-category="daily"><span>DAILY</span><code>git commit -m "message"</code><p>Save staged changes in local history.</p><button class="copy-btn" data-copy='git commit -m "message"'>Copy command</button></article>
+        <article class="command-card" data-category="daily"><span>DAILY</span><code>git log --oneline</code><p>View compact commit history.</p><button class="copy-btn" data-copy="git log --oneline">Copy command</button></article>
+        <article class="command-card" data-category="remote"><span>REMOTE</span><code>git remote -v</code><p>View configured remote URLs.</p><button class="copy-btn" data-copy="git remote -v">Copy command</button></article>
+        <article class="command-card" data-category="remote"><span>REMOTE</span><code>git push</code><p>Upload local commits to the tracked remote branch.</p><button class="copy-btn" data-copy="git push">Copy command</button></article>
+        <article class="command-card" data-category="remote"><span>REMOTE</span><code>git pull</code><p>Fetch and integrate changes from the tracked remote branch.</p><button class="copy-btn" data-copy="git pull">Copy command</button></article>
+        <article class="command-card" data-category="remote"><span>REMOTE</span><code>git fetch origin</code><p>Download remote updates without merging them.</p><button class="copy-btn" data-copy="git fetch origin">Copy command</button></article>
+        <article class="command-card" data-category="branch"><span>BRANCH</span><code>git branch -a</code><p>List local and remote-tracking branches.</p><button class="copy-btn" data-copy="git branch -a">Copy command</button></article>
+        <article class="command-card" data-category="branch"><span>BRANCH</span><code>git switch main</code><p>Switch to the main branch.</p><button class="copy-btn" data-copy="git switch main">Copy command</button></article>
+        <article class="command-card" data-category="branch"><span>BRANCH</span><code>git merge feature</code><p>Merge feature into the current branch.</p><button class="copy-btn" data-copy="git merge feature">Copy command</button></article>
+        <article class="command-card" data-category="branch"><span>BRANCH</span><code>git branch -d feature</code><p>Delete a safely merged local branch.</p><button class="copy-btn" data-copy="git branch -d feature">Copy command</button></article>
+        <article class="command-card" data-category="remote"><span>REMOTE</span><code>git push origin --delete feature</code><p>Delete a branch from the remote repository.</p><button class="copy-btn" data-copy="git push origin --delete feature">Copy command</button></article>
+      </div>
+      <p class="no-results" id="noResults" hidden>No matching commands found.</p>
+    </section>
 
-                <br><br>
+    <section class="section mistakes">
+      <div class="section-heading"><p class="eyebrow">06 — AVOID COMMON CONFUSION</p><h2>Small details. Big difference.</h2></div>
+      <div class="mistake-grid">
+        <article><span>01</span><h3>Fetch is not pull</h3><p><code>git fetch</code> downloads remote information. <code>git pull</code> also integrates it into your current branch.</p></article>
+        <article><span>02</span><h3>Add is not commit</h3><p><code>git add</code> stages changes. <code>git commit</code> records the staged snapshot locally.</p></article>
+        <article><span>03</span><h3>Local is not remote</h3><p><code>git branch -d</code> deletes locally. <code>git push origin --delete</code> deletes on GitHub.</p></article>
+        <article><span>04</span><h3>Merge direction matters</h3><p>Git merges into the branch you are currently on. Switch to the destination branch first.</p></article>
+      </div>
+    </section>
+  </main>
 
-                <label>Email:</label>
-                <input type="email" placeholder="Enter your email" required>
-
-                <br><br>
-
-                <label>Phone Number:</label>
-                <input type="tel" placeholder="Enter phone number">
-
-                <br><br>
-
-                <label>Your Enquiry:</label>
-                <textarea placeholder="Write your enquiry here"></textarea>
-
-                <br><br>
-
-                <button type="submit">Submit Enquiry</button>
-            </form>
+  <footer><a class="brand" href="#home"><span class="brand-mark">G</span><span>Git<span class="muted">&</span>GitHub</span></a><p>Learn the workflow. Build with confidence.</p><a href="#home">Back to top ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
 </body>
-
 </html>
